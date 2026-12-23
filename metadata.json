@@ -1,0 +1,6 @@
+{
+  "name": "IronLog — Personal Gym & Indian Diet Coach",
+  "description": "Track daily workouts, affordable Indian meals, supplements, sleep recovery, and weekly progress reports with an interactive fitness coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

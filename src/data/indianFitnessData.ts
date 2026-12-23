@@ -1,0 +1,156 @@
+import type { FoodItemTemplate, MealSlotDef, UserProfile, WorkoutDaySchedule } from '../types/fitness';
+
+export const MEAL_SLOTS: MealSlotDef[] = [
+  { id: 'early_morning', label: 'Early Morning', timing: '6:00 – 7:00 AM', tip: 'Water + soaked almonds or banana before waking up fully.' },
+  { id: 'breakfast', label: 'Breakfast', timing: '8:00 – 9:00 AM', tip: 'Protein anchor like eggs, paneer bhurji, or milk + oats/poha.' },
+  { id: 'mid_morning', label: 'Mid-Morning Snack', timing: '11:00 AM', tip: 'Easy calories: banana, roasted peanuts, or chana.' },
+  { id: 'lunch', label: 'Lunch', timing: '1:00 – 2:00 PM', tip: 'Rice/roti + thick dal + chicken/paneer/eggs + curd.' },
+  { id: 'pre_workout', label: 'Pre-Workout Meal', timing: '45–60 min pre-gym', tip: 'Fast carbs for energy: banana, toast, or black coffee.' },
+  { id: 'post_workout', label: 'Post-Workout Meal', timing: 'Within 60 min post-gym', tip: 'Prioritize protein + carbs: boiled eggs, whey, chicken, or milk + banana.' },
+  { id: 'dinner', label: 'Dinner', timing: '8:00 – 9:00 PM', tip: 'Balanced recovery meal: roti/rice + dal/soya/chicken/paneer + veggies.' },
+  { id: 'before_bed', label: 'Before-Bed Snack', timing: '10:00 – 10:30 PM', tip: 'Slow-digesting protein: warm milk, curd, or small paneer portion.' },
+];
+
+export const INDIAN_FOOD_CATALOG: FoodItemTemplate[] = [
+  { id: 'boiled_egg', name: 'Boiled Egg (whole)', servingLabel: '1 large egg', calories: 72, proteinG: 6.3, carbsG: 0.4, fatsG: 4.8, approxCostInr: 7, vegType: 'egg' },
+  { id: 'egg_whites', name: 'Boiled Egg Whites', servingLabel: '2 whites', calories: 34, proteinG: 7.2, carbsG: 0.5, fatsG: 0.1, approxCostInr: 14, vegType: 'egg' },
+  { id: 'toned_milk', name: 'Toned Milk', servingLabel: '250 ml glass', calories: 150, proteinG: 7.5, carbsG: 12, fatsG: 7.5, approxCostInr: 15, vegType: 'veg' },
+  { id: 'curd', name: 'Home-set Curd (Dahi)', servingLabel: '150 g katori', calories: 95, proteinG: 5.5, carbsG: 6, fatsG: 5.5, approxCostInr: 12, vegType: 'veg' },
+  { id: 'cooked_rice', name: 'Steamed White Rice', servingLabel: '1 bowl (200 g cooked)', calories: 260, proteinG: 5.4, carbsG: 56, fatsG: 0.6, approxCostInr: 8, vegType: 'veg' },
+  { id: 'roti', name: 'Whole Wheat Roti', servingLabel: '1 medium roti', calories: 105, proteinG: 3.2, carbsG: 20, fatsG: 1.2, approxCostInr: 4, vegType: 'veg' },
+  { id: 'dal_tadka', name: 'Yellow Dal (cooked)', servingLabel: '1 katori (150 g)', calories: 160, proteinG: 9, carbsG: 22, fatsG: 4, approxCostInr: 10, vegType: 'veg' },
+  { id: 'chicken_breast', name: 'Chicken Breast (cooked)', servingLabel: '100 g cooked', calories: 165, proteinG: 31, carbsG: 0, fatsG: 3.6, approxCostInr: 38, vegType: 'non_veg' },
+  { id: 'chicken_curry', name: 'Home Chicken Curry', servingLabel: '150 g portion', calories: 240, proteinG: 26, carbsG: 6, fatsG: 12, approxCostInr: 42, vegType: 'non_veg' },
+  { id: 'paneer', name: 'Paneer (cottage cheese)', servingLabel: '100 g', calories: 265, proteinG: 18, carbsG: 3, fatsG: 20, approxCostInr: 40, vegType: 'veg' },
+  { id: 'soya_chunks', name: 'Soya Chunks (boiled)', servingLabel: '50 g dry weight', calories: 172, proteinG: 26, carbsG: 16, fatsG: 0.3, approxCostInr: 10, vegType: 'veg' },
+  { id: 'banana', name: 'Banana', servingLabel: '1 medium', calories: 105, proteinG: 1.3, carbsG: 27, fatsG: 0.4, approxCostInr: 6, vegType: 'veg' },
+  { id: 'peanuts', name: 'Roasted Peanuts', servingLabel: '30 g handful', calories: 170, proteinG: 7.5, carbsG: 5, fatsG: 14, approxCostInr: 8, vegType: 'veg' },
+  { id: 'peanut_butter', name: 'Peanut Butter', servingLabel: '1 tbsp (16 g)', calories: 95, proteinG: 4, carbsG: 3, fatsG: 8, approxCostInr: 8, vegType: 'veg' },
+  { id: 'oats', name: 'Rolled Oats (dry)', servingLabel: '50 g', calories: 190, proteinG: 6.8, carbsG: 33, fatsG: 3.5, approxCostInr: 10, vegType: 'veg' },
+  { id: 'poha', name: 'Poha with Peanuts', servingLabel: '1 plate (180 g)', calories: 250, proteinG: 5, carbsG: 42, fatsG: 7, approxCostInr: 15, vegType: 'veg' },
+  { id: 'roasted_chana', name: 'Roasted Chana', servingLabel: '50 g', calories: 180, proteinG: 10, carbsG: 29, fatsG: 2.5, approxCostInr: 10, vegType: 'veg' },
+  { id: 'rajma', name: 'Rajma / Chole Masala', servingLabel: '1 katori (160 g)', calories: 210, proteinG: 10, carbsG: 32, fatsG: 4.5, approxCostInr: 15, vegType: 'veg' },
+  { id: 'sprouts', name: 'Moong Sprouts Chaat', servingLabel: '1 bowl (100 g)', calories: 120, proteinG: 8, carbsG: 20, fatsG: 0.8, approxCostInr: 12, vegType: 'veg' },
+  { id: 'whey_scoop', name: 'Whey Protein Powder', servingLabel: '1 scoop (30 g)', calories: 120, proteinG: 24, carbsG: 3, fatsG: 1.5, approxCostInr: 65, vegType: 'veg' },
+];
+
+export const DEFAULT_WEEKLY_SCHEDULE: WorkoutDaySchedule[] = [
+  {
+    dayIndex: 0,
+    dayName: 'Monday',
+    focus: 'Chest + Triceps',
+    muscleGroups: ['Chest', 'Triceps'],
+    isRest: false,
+    suggestedExercises: ['Flat Barbell Bench Press', 'Incline Dumbbell Press', 'Cable Chest Fly', 'Tricep Rope Pushdown', 'Overhead Dumbbell Extension'],
+    notes: 'Focus on controlled lowering (2 seconds) and progressive overload.',
+  },
+  {
+    dayIndex: 1,
+    dayName: 'Tuesday',
+    focus: 'Back + Biceps',
+    muscleGroups: ['Back', 'Biceps'],
+    isRest: false,
+    suggestedExercises: ['Lat Pulldown', 'Seated Cable Row', 'One-Arm Dumbbell Row', 'Barbell Bicep Curl', 'Hammer Curl'],
+    notes: 'Pull with your elbows; avoid swinging your lower back.',
+  },
+  {
+    dayIndex: 2,
+    dayName: 'Wednesday',
+    focus: 'Shoulders + Abs',
+    muscleGroups: ['Shoulders', 'Abs'],
+    isRest: false,
+    suggestedExercises: ['Seated Dumbbell Overhead Press', 'Dumbbell Lateral Raise', 'Face Pull', 'Hanging Knee Raise', 'Plank Hold'],
+    notes: 'Keep lateral raises light and strict for side delt growth.',
+  },
+  {
+    dayIndex: 3,
+    dayName: 'Thursday',
+    focus: 'Legs',
+    muscleGroups: ['Quads', 'Hamstrings', 'Glutes', 'Calves'],
+    isRest: false,
+    suggestedExercises: ['Barbell Back Squat', 'Romanian Deadlift', 'Leg Press', 'Leg Curl', 'Standing Calf Raise'],
+    notes: 'Do not skip leg day. Rest 2–3 minutes between heavy squat sets.',
+  },
+  {
+    dayIndex: 4,
+    dayName: 'Friday',
+    focus: 'Chest + Triceps',
+    muscleGroups: ['Chest', 'Triceps'],
+    isRest: false,
+    suggestedExercises: ['Incline Barbell Press', 'Dumbbell Flat Press', 'Pec Deck Fly', 'Close-Grip Push-ups', 'Skull Crushers'],
+    notes: 'Slightly higher reps (10–12) if shoulders still feel tired from Wednesday.',
+  },
+  {
+    dayIndex: 5,
+    dayName: 'Saturday',
+    focus: 'Back + Biceps',
+    muscleGroups: ['Back', 'Biceps'],
+    isRest: false,
+    suggestedExercises: ['Assisted Pull-ups / Pull-ups', 'T-Bar Row', 'Straight-Arm Pulldown', 'Incline Dumbbell Curl', 'Cable Curl'],
+    notes: 'Finish the week with clean form and stretch your lats after training.',
+  },
+  {
+    dayIndex: 6,
+    dayName: 'Sunday',
+    focus: 'Rest and Recovery',
+    muscleGroups: [],
+    isRest: true,
+    suggestedExercises: ['20 min light walking', '10 min mobility & stretching'],
+    notes: 'Review your Sunday Progress Report, sleep 8 hours, and plan groceries for Monday.',
+  },
+];
+
+export const DEFAULT_PROFILE: UserProfile = {
+  displayName: '',
+  age: 19,
+  location: 'India',
+  goal: 'Build muscle and improve overall fitness',
+  experience: 'beginner_intermediate',
+  dietPreference: 'Indian food',
+  budget: 'Affordable diet',
+  allergies: '',
+  foodPreferences: '',
+  activityLevel: 'moderate',
+  profileCompleted: false,
+};
+
+export const MUSCLE_GROUP_OPTIONS = [
+  'Chest',
+  'Triceps',
+  'Back',
+  'Biceps',
+  'Shoulders',
+  'Abs',
+  'Quads',
+  'Hamstrings',
+  'Glutes',
+  'Calves',
+  'Cardio',
+];
+
+export const SUPPLEMENT_GUIDANCE = [
+  {
+    name: 'Protein Powder (Whey)',
+    verdict: 'Optional convenience',
+    dosage: '1 scoop (24g protein) only if you fall short of whole-food protein.',
+    safety: 'Not magic. Eggs, chicken, soya chunks, dal, paneer, and milk cover the same need more affordably.',
+  },
+  {
+    name: 'Creatine Monohydrate',
+    verdict: 'Best-researched option',
+    dosage: '3–5 g daily, any time, mixed in plain water. No loading phase needed.',
+    safety: 'Safe for healthy adults. Drink at least 3–3.5 L of water daily. Skip if you have kidney issues.',
+  },
+  {
+    name: 'Mass Gainer',
+    verdict: 'Usually unnecessary',
+    dosage: 'Skip unless you severely struggle to eat calories from food.',
+    safety: 'Often loaded with cheap sugar/maltodextrin. A homemade shake (milk + banana + oats + peanut butter) costs far less and digests better.',
+  },
+  {
+    name: 'Water Intake',
+    verdict: 'Essential daily habit',
+    dosage: '3.0–4.0 liters/day (higher in Indian summer heat or heavy leg days).',
+    safety: 'Supports digestion, joint health, creatine hydration, and gym stamina.',
+  },
+];

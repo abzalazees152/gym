@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal fitness profile and calculated targets for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "age": {
+          "type": "number"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "goal": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "experience": {
+          "type": "string",
+          "enum": ["beginner", "beginner_intermediate", "intermediate", "advanced"]
+        },
+        "dietPreference": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "budget": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "allergies": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "foodPreferences": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+        },
+        "profileCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "age",
+        "location",
+        "goal",
+        "experience",
+        "dietPreference",
+        "budget",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Single day record containing gym session, exercises, 8-slot Indian meals, supplements, sleep/recovery, and daily check-in.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "isRestDay": {
+          "type": "boolean"
+        },
+        "gym": {
+          "type": "object"
+        },
+        "exercises": {
+          "type": "array"
+        },
+        "meals": {
+          "type": "array"
+        },
+        "supplements": {
+          "type": "object"
+        },
+        "recovery": {
+          "type": "object"
+        },
+        "checkInCompleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "isRestDay",
+        "gym",
+        "exercises",
+        "meals",
+        "supplements",
+        "recovery",
+        "checkInCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklySchedule": {
+      "title": "WeeklySchedule",
+      "description": "User-customizable Monday through Sunday workout split.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "days": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "days", "createdAt", "updatedAt"]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "Saved Sunday progress report summarizing a week of logged fitness data.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekEnd": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "gymDays": {
+          "type": "number"
+        },
+        "totalWorkoutMinutes": {
+          "type": "number"
+        },
+        "exercisesCompleted": {
+          "type": "number"
+        },
+        "dietLoggedDays": {
+          "type": "number"
+        },
+        "avgProteinG": {
+          "type": "number"
+        },
+        "avgSleepHours": {
+          "type": "number"
+        },
+        "coachNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "weekEnd",
+        "gymDays",
+        "totalWorkoutMinutes",
+        "exercisesCompleted",
+        "dietLoggedDays",
+        "avgProteinG",
+        "avgSleepHours",
+        "coachNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private personal fitness profile owned strictly by userId."
+    },
+    "/users/{userId}/dailyLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily gym, meal, supplement, and recovery logs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/weeklySchedule/{scheduleId}": {
+      "schema": { "$ref": "#/entities/WeeklySchedule" },
+      "description": "Editable Monday-Sunday workout split."
+    },
+    "/users/{userId}/reports/{weekId}": {
+      "schema": { "$ref": "#/entities/WeeklyReport" },
+      "description": "Sunday weekly progress reports."
+    }
+  }
+}
